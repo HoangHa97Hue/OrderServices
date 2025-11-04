@@ -1,0 +1,39 @@
+services:
+  orderservices:
+    image: ordermicroservices
+    build:
+      context: .
+      dockerfile: OrderServices/Dockerfile
+    environment:
+    - MONGO_HOST=host.docker.internal
+    # - MONGO_HOST=localhost
+    - MONGO_PORT=27017
+    - ProductMicroServiceName=ProductMicroservice
+    # - ProductMicroServicePort=32772
+    ports:
+    - "8082:8080"
+    networks:
+    - ecommerce-network
+
+  
+  productmicroservice:
+    image: productmicroservice:1.1
+    # build:
+    #   context: .
+    #   dockerfile: ProductMicroservice/Dockerfile
+    # environment:
+    # - MONGO_HOST=host.docker.internal
+    # - MONGO_HOST=localhost
+    # - MONGO_PORT=27017
+    ports:
+    - "8080:8080"
+    networks:
+    - ecommerce-network
+
+
+networks:
+  ecommerce-network:
+    driver: bridge  
+
+# volumes:
+#   - ../ProductMicroservice:/app   //dung lenh nay de hot reload product service

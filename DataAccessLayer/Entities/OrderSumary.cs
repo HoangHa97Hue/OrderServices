@@ -5,18 +5,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OrderServices.DataAccessLayer.Entities
+namespace OrdersMicroservice.DataAccessLayer.Entities
 {
     public class OrderSumary
     {
         [BsonId]
-        public Guid Id { get; set; }
-        [BsonId]
-        public Guid OrderId { get; set; }
-        [BsonId]
-        public Guid UserId { get; set; }
-        public decimal TotalAmount { get; set; }
-        public DateTime DateOfOrder { get; set; }
-        public List<OrderItem> OrderItems { get; set; }
+        public Guid _id { get; set; }
+
+        public Guid OrderID { get; set; }
+        
+        public Guid UserID { get; set; }
+
+        [BsonRepresentation(MongoDB.Bson.BsonType.Decimal128)]
+        public decimal TotalBill { get; set; }
+
+        public DateTime OrderDate { get; set; }
+        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }

@@ -1,6 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 
-namespace OrdersService.BussinessLogicLayer.DTO
+namespace OrdersMicroservice.BussinessLogicLayer.DTO
 {
     public class OrderItemResponse
     {
@@ -8,6 +8,6 @@ namespace OrdersService.BussinessLogicLayer.DTO
 
         public decimal UnitPrice { get; set; }
         public decimal TotalPrice { get; set; }
-        public decimal NumberOfItems { get; set; }
+        public int Quantity { get; set; }
     }
 }

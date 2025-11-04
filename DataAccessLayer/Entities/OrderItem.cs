@@ -1,17 +1,19 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 
-namespace OrderServices.DataAccessLayer.Entities
+namespace OrdersMicroservice.DataAccessLayer.Entities
 {
     public class OrderItem
     {
         [BsonId]
-        public Guid Id { get; set; }
+        public Guid _id { get; set; }
 
-        [BsonId]
         public Guid ProductID { get; set; }
 
+        [BsonRepresentation(MongoDB.Bson.BsonType.Decimal128)]
         public decimal UnitPrice { get; set; }
+        [BsonRepresentation(MongoDB.Bson.BsonType.Decimal128)]
         public decimal TotalPrice { get; set; }
-        public decimal NumberOfItems { get; set; }
+        [BsonRepresentation(MongoDB.Bson.BsonType.Int32)]
+        public int Quantity { get; set; }
     }
 }

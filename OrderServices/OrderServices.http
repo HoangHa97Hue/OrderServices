@@ -1,6 +1,6 @@
-@OrderServices_HostAddress = http://localhost:5285
+@OrdersMicroservice_HostAddress = http://localhost:5285
 
-GET {{OrderServices_HostAddress}}/weatherforecast/
+GET {{OrdersMicroservice_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
