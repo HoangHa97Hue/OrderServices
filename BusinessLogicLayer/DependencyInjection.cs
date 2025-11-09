@@ -41,7 +41,15 @@ namespace OrdersMicroservices.BusinessLogicLayer;
         services.AddAutoMapper(typeof(OrderUpdateRequestToOrderpProfile).Assembly);
         services.AddScoped<IOrdersService, OrdersService>();
 
-        services.AddScoped<IUserMicroservicePolicies, UserMicroservicePolicies>();
+        //•	Nhưng hiện IUserMicroservicePolicies được đăng ký là Scoped:
+        //services.AddScoped<IUserMicroservicePolicies, UserMicroservicePolicies>();
+        //=> Mỗi scope (request) tạo một instance mới của UserMicroservicePolicies,
+        //nghĩa là policy nội bộ (circuit) không được chia sẻ giữa các request.
+        //Do đó circuit state (counts, open/half-open) không được giữ toàn cục =>
+        //bạn vẫn thấy requests tới product sau khi “opened”.
+        //services.AddScoped<IUserMicroservicePolicies, UserMicroservicePolicies>();
+        // Register policy provider as singleton so the underlying circuit policy instance is shared
+        services.AddSingleton<IUserMicroservicePolicies, UserMicroservicePolicies>();
 
         services.AddHttpClient<ProductServiceClient>(client =>
         {
