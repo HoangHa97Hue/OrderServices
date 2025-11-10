@@ -93,6 +93,43 @@ namespace OrderServices.Controllers
             return Created($"/api/orders/{orderResponseResult.Data.OrderId}", orderResponseResult.Data);
         }
 
+        //[HttpPost]
+        //public async Task<IActionResult> AddOrder(OrderAddRequestDTO orderAddRequestDTO)
+        //{
+        //    if (orderAddRequestDTO == null)
+        //    {
+        //        return BadRequest("Invalid order request data");
+        //    }
+
+        //    Result<OrderResponse> orderResponseResult = await _ordersService.CreateOrder(orderAddRequestDTO)!;
+        //    if (orderResponseResult == null || !orderResponseResult.Success)
+        //    {
+        //        // map specific downstream/unavailable messages to 503
+        //        var msg = orderResponseResult?.ErrorMessage ?? "An error occurred";
+        //        if (msg.Contains("temporarily unavailable", StringComparison.OrdinalIgnoreCase)
+        //            || msg.Contains("circuit", StringComparison.OrdinalIgnoreCase)
+        //            || msg.Contains("Product service", StringComparison.OrdinalIgnoreCase))
+        //        {
+        //            // Return 503 Service Unavailable with minimal details + traceId
+        //            var traceId = HttpContext.TraceIdentifier;
+        //            var problem = new ProblemDetails
+        //            {
+        //                Title = "Service temporarily unavailable",
+        //                Detail = "We are unable to validate products right now. Please try again later.",
+        //                Status = StatusCodes.Status503ServiceUnavailable,
+        //                Instance = HttpContext.Request.Path
+        //            };
+        //            Response.Headers["X-Trace-Id"] = traceId;
+        //            return StatusCode(StatusCodes.Status503ServiceUnavailable, problem);
+        //        }
+
+        //        // default: generic problem (avoid leaking internal details)
+        //        return Problem(orderResponseResult.ErrorMessage);
+        //    }
+
+        //    return Created($"/api/orders/{orderResponseResult.Data.OrderId}", orderResponseResult.Data);
+        //}
+
         [HttpPut]
         public async Task<IActionResult> UpdateOrder(Guid orderId,OrderUpdateRequestDTO orderUpdateRequestDTO)
         {

@@ -1,19 +1,36 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using MongoDB.Driver;
+using Mysqlx;
+using Mysqlx.Crud;
+using OrdersMicroservice.BusinessLogicLayer.ServiceContracts;
+using OrdersMicroservice.BussinessLogicLayer.DTO;
+using OrdersMicroservice.DataAccessLayer.Entities;
+using OrdersMicroservices.SharedProject;
+using Serilog;
+using Serilog.Events;
+using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 using Polly;
 using Polly.CircuitBreaker;
 using System;
 using System.Net.Http;
+using Microsoft.AspNetCore.Http;
 
-namespace BussinessLogicLayer.Pollicies
+namespace OrderServices.Controllers
 {
-    public class UserMicroservicePolicies : IUserMicroservicePolicies
+    [ApiController]
+    [Route("[controller]")]
+    public class OrdersController : ControllerBase
     {
-        private readonly ILogger<UserMicroservicePolicies> _logger;
+        private readonly IOrdersService _ordersService;
+        private readonly ILogger<OrdersController> _logger;
         private readonly IAsyncPolicy<HttpResponseMessage> _circuitBreakerPolicy;
 
-        public UserMicroservicePolicies(ILogger<UserMicroservicePolicies> logger)
+        public OrdersController(IOrdersService ordersService, ILogger<OrdersController> logger)
         {
-            _logger = logger;
+            this._ordersService = ordersService;
+            this._logger = logger;
 
             // Create a single circuit-breaker instance and reuse it so its state is preserved
             _circuitBreakerPolicy = Policy<HttpResponseMessage>
